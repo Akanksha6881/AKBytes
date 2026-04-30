@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AKBytes — Tech Blog by Akanksha Kumari</title>
+<meta name="description" content="DSA, Placements, AI, Coding & Career Growth — by Akanksha Kumari, B.Tech CSE student."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--ink:#0a0a0f;--ink-2:#13131a;--ink-3:#1c1c28;--ink-4:#252535;--surface:#2e2e42;
+--line:rgba(255,255,255,0.07);--line-2:rgba(255,255,255,0.12);
+--text:#f0effe;--text-2:#b8b5d4;--text-3:#7b779a;--text-4:#4e4a68;
+--violet:#8b5cf6;--violet-2:#a78bfa;--violet-3:#c4b5fd;
+--aurora:#06d6a0;--aurora-2:#00f5d4;--rose:#f43f5e;--amber:#f59e0b;--sky:#38bdf8;
+--glow:0 0 40px rgba(139,92,246,0.25);--shadow:0 4px 32px rgba(0,0,0,0.5);
+--r-sm:8px;--r-md:14px;--r-lg:20px;--r-xl:28px;
+--nav-h:68px;--max-w:1200px;
+}
+[data-theme="light"]{
+--ink:#fafaf9;--ink-2:#f4f3ff;--ink-3:#ede9ff;--ink-4:#ddd6fe;
+--line:rgba(0,0,0,0.06);--line-2:rgba(0,0,0,0.1);
+--text:#1a1730;--text-2:#3d3660;--text-3:#6b639a;--text-4:#9d98c0;
+--glow:0 0 40px rgba(139,92,246,0.1);--shadow:0 4px 32px rgba(100,80,200,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .3s,color .3s}
+h1,h2,h3,h4,h5,h6{font-family:'Syne',sans-serif;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+code,pre{font-family:'JetBrains Mono',monospace}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--ink-2)}
+::-webkit-scrollbar-thumb{background:var(--ink-4);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--violet)}
+::selection{background:rgba(139,92,246,0.35);color:var(--text)}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 24px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--ink-3);color:var(--violet-2);border:1px solid rgba(139,92,246,.2);transition:all .2s;cursor:pointer}
+.tag:hover{background:rgba(139,92,246,.15);border-color:var(--violet)}
+.tag.aurora{color:var(--aurora);border-color:rgba(6,214,160,.25)}
+.tag.rose{color:var(--rose);border-color:rgba(244,63,94,.25)}
+.tag.amber{color:var(--amber);border-color:rgba(245,158,11,.25)}
+.tag.sky{color:var(--sky);border-color:rgba(56,189,248,.25)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:var(--r-md);font-family:'Syne',sans-serif;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .25s;letter-spacing:.01em;text-decoration:none}
+.btn-primary{background:var(--violet);color:#fff;box-shadow:0 4px 20px rgba(139,92,246,.4)}
+.btn-primary:hover{background:var(--violet-2);transform:translateY(-1px);box-shadow:0 8px 28px rgba(139,92,246,.5)}
+.btn-ghost{background:transparent;color:var(--text-2);border:1px solid var(--line-2)}
+.btn-ghost:hover{border-color:var(--violet);color:var(--violet-2);background:rgba(139,92,246,.07)}
+.grad{background:linear-gradient(135deg,var(--violet-3) 0%,var(--aurora) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.card{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(139,92,246,.3);box-shadow:var(--glow),var(--shadow)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+.fade-up{animation:fadeUp .6s ease both}
+
+/* ===== NAVBAR ===== */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-h);transition:background .3s,border-color .3s}
+#navbar.scrolled{background:rgba(10,10,15,.85);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--line)}
+[data-theme="light"] #navbar.scrolled{background:rgba(250,250,249,.88)}
+.nav-inner{display:flex;align-items:center;gap:16px;height:100%}
+.nav-logo{display:flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;flex-shrink:0}
+.nav-logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--violet),var(--aurora));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 12px rgba(139,92,246,.4);font-size:16px}
+.nav-links{display:flex;list-style:none;gap:4px;margin-left:auto}
+.nav-link{padding:8px 16px;border-radius:10px;font-size:14px;font-weight:500;color:var(--text-2);transition:all .2s;cursor:pointer}
+.nav-link:hover,.nav-link.active{color:var(--text);background:var(--ink-3)}
+.nav-link.active{color:var(--violet-2)}
+.nav-actions{display:flex;align-items:center;gap:10px;margin-left:8px}
+.theme-btn{width:38px;height:38px;border-radius:10px;background:var(--ink-3);border:1px solid var(--line);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:18px}
+.theme-btn:hover{border-color:var(--violet);color:var(--violet-2)}
+.hamburger{display:none;width:38px;height:38px;border-radius:10px;background:var(--ink-3);border:1px solid var(--line);color:var(--text-2);cursor:pointer;align-items:center;justify-content:center;font-size:20px}
+.mobile-menu{position:fixed;top:var(--nav-h);left:0;right:0;background:var(--ink-2);border-bottom:1px solid var(--line);transform:translateY(-100%);opacity:0;transition:all .3s cubic-bezier(.16,1,.3,1);pointer-events:none;z-index:999}
+.mobile-menu.open{transform:translateY(0);opacity:1;pointer-events:all}
+.mobile-inner{padding:20px 24px;display:flex;flex-direction:column;gap:4px}
+.mobile-link{padding:13px 16px;border-radius:10px;font-size:15px;font-weight:500;color:var(--text-2);transition:all .2s;cursor:pointer}
+.mobile-link:hover,.mobile-link.active{color:var(--text);background:var(--ink-3)}
+/* ===== PROGRESS ===== */
+#progress{position:fixed;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,var(--violet),var(--aurora));z-index:9999;transition:width .1s linear;box-shadow:0 0 8px var(--violet)}
+/* ===== PAGES ===== */
+.page{display:none;animation:fadeIn .3s ease}
+.page.active{display:block}
+/* ===== HOME ===== */
+.hero{position:relative;padding:calc(var(--nav-h) + 80px) 0 80px;overflow:hidden;min-height:100vh;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.3}
+.orb-1{width:600px;height:600px;background:radial-gradient(circle,var(--violet) 0%,transparent 70%);top:-150px;left:-100px;animation:float 8s ease-in-out infinite}
+.orb-2{width:500px;height:500px;background:radial-gradient(circle,var(--aurora) 0%,transparent 70%);bottom:-100px;right:-80px;animation:float 10s ease-in-out infinite reverse}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(139,92,246,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.05) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 40%,transparent 80%)}
+.hero-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:100px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);font-size:13px;font-weight:500;color:var(--violet-2);animation:fadeUp .5s ease}
+.hero-title{font-size:clamp(3rem,8vw,5.5rem);font-weight:800;line-height:1.05;letter-spacing:-.04em;max-width:700px}
+.hero-sub{font-size:clamp(15px,2.5vw,18px);color:var(--text-3);line-height:1.75;max-width:560px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero-stats{display:flex;gap:0;margin-top:20px;background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.hero-stat{display:flex;flex-direction:column;align-items:center;gap:3px;padding:20px 32px;border-right:1px solid var(--line)}
+.hero-stat:last-child{border-right:none}
+.stat-icon{color:var(--violet);font-size:16px;margin-bottom:2px}
+.stat-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text)}
+.stat-label{font-size:11px;color:var(--text-4);letter-spacing:.04em;text-transform:uppercase}
+.section{padding:40px 0}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;gap:16px}
+.section-eyebrow{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--violet);margin-bottom:6px}
+.section-title{font-size:clamp(1.4rem,3vw,2rem);font-weight:800}
+.section-link{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--violet-2);font-family:'Syne',sans-serif;white-space:nowrap;cursor:pointer;transition:gap .2s}
+.section-link:hover{gap:8px}
+.cats-grid{display:flex;flex-wrap:wrap;gap:10px}
+.cat-chip{font-size:13px;padding:8px 16px;cursor:pointer;transition:transform .2s,background .2s}
+.cat-chip:hover{transform:translateY(-2px)}
+.posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+/* ===== CARD ===== */
+.post-card{display:flex;flex-direction:column;cursor:pointer;animation:fadeUp .5s ease both;text-decoration:none}
+.card-cover{height:180px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card-emoji{font-size:52px;filter:drop-shadow(0 4px 20px rgba(0,0,0,.5));z-index:1;transition:transform .4s ease}
+.post-card:hover .card-emoji{transform:scale(1.15) rotate(5deg)}
+.card-body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-date{font-size:12px;color:var(--text-4);font-family:'JetBrains Mono',monospace}
+.card-title{font-size:18px;font-weight:700;line-height:1.3;color:var(--text);transition:color .2s;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post-card:hover .card-title{color:var(--violet-2)}
+.card-excerpt{font-size:14px;color:var(--text-3);line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.card-stats{display:flex;align-items:center;gap:14px;color:var(--text-4);font-size:12px}
+.card-stats span{display:flex;align-items:center;gap:4px}
+.card-read{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--violet-2);font-family:'Syne',sans-serif}
+/* ===== ABOUT TEASER ===== */
+.about-teaser{display:flex;align-items:flex-start;gap:28px;padding:36px;background:linear-gradient(135deg,var(--ink-2),var(--ink-3))}
+.teaser-avatar{width:72px;height:72px;border-radius:18px;flex-shrink:0;background:linear-gradient(135deg,var(--violet),var(--aurora));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;box-shadow:0 8px 32px rgba(139,92,246,.4)}
+.teaser-text h3{font-size:22px;margin-bottom:10px}
+.teaser-text p{color:var(--text-3);font-size:15px;line-height:1.7}
+/* ===== NEWSLETTER ===== */
+.newsletter{position:relative;background:var(--ink-2);border:1px solid rgba(139,92,246,.2);border-radius:var(--r-xl);padding:56px 48px;text-align:center;overflow:hidden;margin:40px 0}
+.nl-glow{position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:400px;height:300px;background:radial-gradient(ellipse at center,rgba(139,92,246,.15),transparent 70%);pointer-events:none}
+.nl-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:20px}
+.nl-icon{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--violet),var(--aurora));display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;box-shadow:0 8px 32px rgba(139,92,246,.4);animation:float 3s ease-in-out infinite}
+.nl-text h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:8px}
+.nl-text p{color:var(--text-3);font-size:15px;max-width:480px;line-height:1.7}
+.nl-form{display:flex;gap:10px;width:100%;max-width:460px}
+.nl-form input{flex:1;padding:13px 18px;border-radius:var(--r-md);background:var(--ink-3);border:1px solid var(--line-2);color:var(--text);font-size:14px;outline:none;transition:border-color .2s;font-family:'DM Sans',sans-serif}
+.nl-form input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.15)}
+.nl-form input::placeholder{color:var(--text-4)}
+.nl-success{display:flex;align-items:center;gap:10px;padding:16px 28px;border-radius:var(--r-md);background:rgba(6,214,160,.1);border:1px solid rgba(6,214,160,.3);color:var(--aurora);font-weight:600;font-size:15px;animation:fadeUp .4s ease}
+.nl-note{font-size:12px;color:var(--text-4)}
+/* ===== FOOTER ===== */
+footer{background:var(--ink-2);border-top:1px solid var(--line);padding:64px 0 32px;margin-top:40px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:48px;padding-bottom:48px;border-bottom:1px solid var(--line)}
+.footer-logo{display:inline-flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:var(--text);margin-bottom:12px}
+.footer-logo-icon{width:30px;height:30px;background:linear-gradient(135deg,var(--violet),var(--aurora));border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
+.footer-brand{display:flex;flex-direction:column;gap:12px}
+.footer-tagline{font-size:14px;color:var(--text-3);line-height:1.6;max-width:260px}
+.footer-socials{display:flex;gap:10px;margin-top:4px}
+.footer-social{width:36px;height:36px;border-radius:10px;background:var(--ink-3);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--text-3);transition:all .2s;font-size:16px;cursor:pointer}
+.footer-social:hover{border-color:var(--violet);color:var(--violet-2);background:rgba(139,92,246,.1)}
+.footer-col h4{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);margin-bottom:16px;font-family:'Syne',sans-serif}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-col ul li span{font-size:14px;color:var(--text-3);transition:color .2s;cursor:pointer}
+.footer-col ul li span:hover{color:var(--violet-2)}
+.footer-nl p{font-size:14px;color:var(--text-3);margin-bottom:14px}
+.footer-nl-form{display:flex;gap:8px}
+.footer-nl-form input{flex:1;padding:10px 14px;border-radius:var(--r-md);background:var(--ink-3);border:1px solid var(--line);color:var(--text);font-size:14px;outline:none;transition:border-color .2s;font-family:'DM Sans',sans-serif}
+.footer-nl-form input:focus{border-color:var(--violet)}
+.footer-nl-form input::placeholder{color:var(--text-4)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;gap:16px;font-size:13px;color:var(--text-4);flex-wrap:wrap}
+/* ===== BLOG LIST ===== */
+.blog-list-page{padding-top:calc(var(--nav-h) + 48px);padding-bottom:80px}
+.blog-list-header{margin-bottom:36px}
+.blog-list-title{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:8px}
+.blog-list-sub{color:var(--text-3);font-size:15px}
+.controls{display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.search-wrap{flex:1;min-width:240px;position:relative}
+.search-icon-el{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-3);pointer-events:none;font-size:16px}
+.search-wrap input{width:100%;padding:12px 14px 12px 42px;background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-md);color:var(--text);font-size:14px;outline:none;transition:border-color .2s;font-family:'DM Sans',sans-serif}
+.search-wrap input:focus{border-color:var(--violet)}
+.search-wrap input::placeholder{color:var(--text-4)}
+.sort-group{display:flex;align-items:center;gap:6px;background:var(--ink-2);border:1px solid var(--line);padding:6px 10px;border-radius:var(--r-md)}
+.sort-btn{padding:6px 14px;border-radius:8px;border:none;background:transparent;color:var(--text-3);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.sort-btn.active,.sort-btn:hover{background:var(--ink-4);color:var(--text)}
+.sort-btn.active{color:var(--violet-2)}
+.cat-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.cat-filter-btn{padding:8px 16px;border-radius:100px;background:var(--ink-3);border:1px solid var(--line);color:var(--text-3);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.cat-filter-btn:hover,.cat-filter-btn.active{border-color:var(--violet);color:var(--violet-2);background:rgba(139,92,246,.12)}
+.no-results{display:flex;flex-direction:column;align-items:center;gap:12px;padding:80px 24px;text-align:center;color:var(--text-3)}
+.no-results h3{font-size:20px;color:var(--text)}
+/* ===== BLOG POST ===== */
+.post-page{padding-top:calc(var(--nav-h) + 48px);padding-bottom:80px}
+.post-layout{display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:start}
+.toc-sticky{position:sticky;top:calc(var(--nav-h) + 24px);display:flex;flex-direction:column;gap:12px}
+.toc-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-3);font-weight:500;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--ink-2);transition:all .2s;margin-bottom:8px;cursor:pointer}
+.toc-back:hover{color:var(--violet-2);border-color:var(--violet)}
+.toc-title-el{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-4);padding:0 4px;margin-bottom:4px}
+.toc-list-el{list-style:none;display:flex;flex-direction:column;gap:2px}
+.toc-a{display:block;padding:5px 8px;border-radius:6px;font-size:13px;color:var(--text-3);line-height:1.4;transition:all .2s;border-left:2px solid transparent}
+.toc-a:hover,.toc-a.active{color:var(--violet-2);border-left-color:var(--violet);background:rgba(139,92,246,.07)}
+.post-meta-row{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.post-date-el{font-size:13px;color:var(--text-4);font-family:'JetBrains Mono',monospace}
+.post-title-el{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;line-height:1.15;letter-spacing:-.03em;margin-bottom:16px}
+.post-excerpt-el{font-size:18px;color:var(--text-3);line-height:1.7;margin-bottom:28px;font-weight:300}
+.post-info{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:32px}
+.post-author{display:flex;align-items:center;gap:12px}
+.author-av{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--aurora));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:#fff}
+.author-name{font-weight:600;font-size:14px}
+.author-role{font-size:12px;color:var(--text-4)}
+.post-stats-row{display:flex;gap:16px;color:var(--text-3);font-size:13px}
+.post-stats-row span{display:flex;align-items:center;gap:5px}
+.post-cover{height:280px;border-radius:var(--r-xl);background:linear-gradient(135deg,var(--ink-3),var(--ink-4));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:28px;border:1px solid var(--line)}
+.post-cover-emoji{font-size:80px;z-index:1;filter:drop-shadow(0 8px 32px rgba(0,0,0,.5))}
+.post-cover-glow{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(139,92,246,.15),transparent 70%)}
+.post-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+/* Prose */
+.prose{font-size:17px;line-height:1.85;color:var(--text-2)}
+.prose h1,.prose h2,.prose h3{color:var(--text);margin:2.2em 0 .8em}
+.prose h1{font-size:2em}
+.prose h2{font-size:1.5em;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.prose h3{font-size:1.2em}
+.prose p{margin-bottom:1.4em}
+.prose strong{color:var(--text);font-weight:700}
+.prose ul,.prose ol{padding-left:24px;margin:1.2em 0;display:flex;flex-direction:column;gap:6px}
+.prose ul{list-style:none}
+.prose ul li{position:relative;padding-left:20px}
+.prose ul li::before{content:"▸";position:absolute;left:0;color:var(--violet);font-size:12px;top:5px}
+.prose ol{list-style:decimal}
+.prose hr{border:none;border-top:1px solid var(--line);margin:2.5em 0}
+.prose blockquote{margin:1.6em 0;padding:16px 20px 16px 24px;background:rgba(139,92,246,.07);border-left:3px solid var(--violet);border-radius:0 var(--r-sm) var(--r-sm) 0;color:var(--text-2);font-style:italic}
+.inline-code{background:var(--ink-3);color:var(--violet-3);padding:2px 7px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:.85em;border:1px solid var(--line)}
+.code-block{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-md);padding:20px 24px;overflow-x:auto;margin:1.8em 0}
+.code-block code{font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7;color:var(--aurora)}
+.prose table{width:100%;border-collapse:collapse;margin:1.8em 0;font-size:15px}
+.prose td{padding:12px 16px;border:1px solid var(--line)}
+.prose tr:first-child td{background:var(--ink-3);font-weight:600;color:var(--text)}
+.prose tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+/* Actions */
+.post-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:24px 0;margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.action-btn{display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;background:var(--ink-3);border:1px solid var(--line);color:var(--text-3);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.action-btn:hover{border-color:var(--violet);color:var(--violet-2);background:rgba(139,92,246,.08)}
+.action-btn.active{color:var(--violet);border-color:var(--violet);background:rgba(139,92,246,.12)}
+.action-divider{width:1px;height:28px;background:var(--line);margin:0 4px}
+/* Comments */
+.comments-section{margin-top:48px}
+.comments-title{display:flex;align-items:center;gap:10px;font-size:20px;margin-bottom:28px}
+.comments-list{display:flex;flex-direction:column;gap:20px;margin-bottom:36px}
+.comment{display:flex;gap:14px}
+.comment-av{width:40px;height:40px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--violet),var(--aurora));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff}
+.comment-body{flex:1}
+.comment-header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.comment-name{font-weight:600;font-size:14px}
+.comment-date{font-size:12px;color:var(--text-4)}
+.comment-text{font-size:14px;color:var(--text-3);line-height:1.6;margin-bottom:8px}
+.comment-like{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-4);background:none;border:none;cursor:pointer;padding:4px 8px;border-radius:6px;transition:all .2s}
+.comment-like:hover{color:var(--rose);background:rgba(244,63,94,.08)}
+.comment-form{display:flex;flex-direction:column;gap:12px;padding:24px;background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-lg)}
+.comment-form h4{font-size:16px;margin-bottom:4px}
+.comment-form input,.comment-form textarea{padding:12px 16px;background:var(--ink-3);border:1px solid var(--line);border-radius:var(--r-md);color:var(--text);font-size:14px;outline:none;transition:border-color .2s;font-family:'DM Sans',sans-serif;resize:vertical;width:100%}
+.comment-form input:focus,.comment-form textarea:focus{border-color:var(--violet)}
+.comment-form input::placeholder,.comment-form textarea::placeholder{color:var(--text-4)}
+/* Related */
+.related-section{padding:60px 0;background:var(--ink-2);margin-top:60px;border-top:1px solid var(--line)}
+.related-title{font-size:24px;margin-bottom:28px}
+/* Back to top */
+.back-top{position:fixed;bottom:28px;right:28px;z-index:100;width:44px;height:44px;border-radius:12px;background:var(--violet);color:#fff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(139,92,246,.4);animation:fadeUp .3s ease;transition:background .2s,transform .2s;font-size:20px;display:none}
+.back-top:hover{background:var(--violet-2);transform:translateY(-2px)}
+/* ===== ABOUT ===== */
+.about-page{padding-bottom:80px}
+.about-hero{position:relative;overflow:hidden;padding:calc(var(--nav-h) + 64px) 0 64px}
+.about-orb{position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.2),transparent 70%);filter:blur(60px);pointer-events:none}
+.about-hero-inner{display:flex;align-items:center;gap:60px;flex-wrap:wrap;position:relative;z-index:1}
+.about-av-wrap{position:relative;flex-shrink:0}
+.about-av{width:140px;height:140px;border-radius:32px;background:linear-gradient(135deg,var(--violet),var(--aurora));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:#fff;box-shadow:0 16px 64px rgba(139,92,246,.5);position:relative;z-index:1}
+.about-av-ring{position:absolute;inset:-8px;border-radius:40px;border:2px dashed rgba(139,92,246,.4);animation:spin 20s linear infinite}
+.about-hero-text h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:12px}
+.about-tagline{font-size:18px;color:var(--text-3);line-height:1.6;margin-bottom:24px;max-width:480px}
+.about-actions{display:flex;gap:12px;flex-wrap:wrap}
+.about-body{padding-top:60px}
+.about-section{margin-bottom:60px}
+.about-section-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);margin-bottom:8px}
+.about-section h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:24px}
+.about-prose{display:flex;flex-direction:column;gap:16px;max-width:700px}
+.about-prose p{font-size:16px;color:var(--text-3);line-height:1.85}
+.skills-wrap{display:flex;flex-wrap:wrap;gap:10px}
+.skill-chip{padding:8px 18px;border-radius:100px;background:var(--ink-3);border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--text-2);font-family:'JetBrains Mono',monospace;transition:all .2s}
+.skill-chip:hover{border-color:var(--violet);color:var(--violet-2);background:rgba(139,92,246,.08)}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.value-card{padding:28px;display:flex;flex-direction:column;gap:12px}
+.value-icon{width:48px;height:48px;border-radius:14px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.2);display:flex;align-items:center;justify-content:center;color:var(--violet-2);font-size:22px}
+.value-card h3{font-size:17px}
+.value-card p{font-size:14px;color:var(--text-3);line-height:1.65}
+.about-cta{padding:48px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:48px;background:linear-gradient(135deg,var(--ink-2),var(--ink-3))}
+.about-cta h2{font-size:28px}
+.about-cta p{color:var(--text-3);font-size:15px;max-width:400px}
+/* ===== CONTACT ===== */
+.contact-page{padding-top:calc(var(--nav-h) + 64px);padding-bottom:80px;position:relative;overflow:hidden}
+.contact-orb{position:absolute;top:-50px;left:50%;transform:translateX(-50%);width:600px;height:400px;border-radius:50%;background:radial-gradient(ellipse,rgba(139,92,246,.12),transparent 70%);filter:blur(60px);pointer-events:none}
+.contact-header{text-align:center;margin-bottom:60px;position:relative;z-index:1}
+.contact-header h1{font-size:clamp(2.2rem,5vw,3.5rem);margin-bottom:12px}
+.contact-header p{color:var(--text-3);font-size:16px;max-width:420px;margin:0 auto}
+.contact-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:32px;align-items:start;position:relative;z-index:1}
+.contact-info{display:flex;flex-direction:column;gap:20px}
+.contact-info-card{padding:28px}
+.contact-info-card h3{font-size:16px;margin-bottom:20px}
+.socials-list{display:flex;flex-direction:column;gap:14px}
+.social-item{display:flex;align-items:center;gap:14px;padding:12px;border-radius:var(--r-md);transition:background .2s;cursor:pointer}
+.social-item:hover{background:var(--ink-3)}
+.social-icon{width:40px;height:40px;border-radius:10px;background:var(--ink-3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.social-label{font-size:13px;font-weight:600;color:var(--text)}
+.social-handle{font-size:12px;color:var(--text-4)}
+.meta-list{display:flex;flex-direction:column;gap:14px}
+.meta-item{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-3)}
+.open-to{padding:24px}
+.open-to h4{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px}
+.open-to ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.open-to ul li{font-size:14px;color:var(--text-3)}
+.contact-form-card{padding:36px}
+.contact-form-card h2{font-size:22px;margin-bottom:6px}
+.contact-form-sub{color:var(--text-3);font-size:14px;margin-bottom:28px}
+.contact-form{display:flex;flex-direction:column;gap:18px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-field{display:flex;flex-direction:column;gap:6px}
+.form-field label{font-size:13px;font-weight:600;color:var(--text-2)}
+.form-field input,.form-field textarea{padding:12px 16px;background:var(--ink-3);border:1px solid var(--line);border-radius:var(--r-md);color:var(--text);font-size:14px;outline:none;transition:border-color .2s;font-family:'DM Sans',sans-serif;resize:vertical}
+.form-field input:focus,.form-field textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.1)}
+.form-field input::placeholder,.form-field textarea::placeholder{color:var(--text-4)}
+.contact-success{display:flex;flex-direction:column;align-items:center;gap:16px;padding:48px 24px;text-align:center;animation:fadeUp .4s ease}
+.contact-success h3{font-size:24px}
+.contact-success p{color:var(--text-3);font-size:15px;max-width:320px}
+.success-check{font-size:64px}
+/* ===== ADMIN ===== */
+.admin-page{display:grid;grid-template-columns:240px 1fr;min-height:100vh;background:var(--ink)}
+.admin-login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--ink)}
+.admin-login-card{width:100%;max-width:400px;padding:40px;display:flex;flex-direction:column;gap:16px;text-align:center}
+.al-icon{width:64px;height:64px;border-radius:18px;margin:0 auto;background:linear-gradient(135deg,var(--violet),var(--aurora));display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px}
+.al-card h2{font-size:24px}
+.al-card p{color:var(--text-3);font-size:14px}
+.al-card input{padding:12px 16px;border-radius:var(--r-md);background:var(--ink-3);border:1px solid var(--line);color:var(--text);font-size:14px;outline:none;text-align:center;font-family:'DM Sans',sans-serif;transition:border-color .2s;width:100%}
+.al-card input:focus{border-color:var(--violet)}
+.al-card input.error{border-color:var(--rose)}
+.al-error{font-size:13px;color:var(--rose)}
+.al-hint{font-size:12px;color:var(--text-4)}
+.al-hint code{color:var(--violet-2);background:var(--ink-3);padding:2px 6px;border-radius:4px}
+.admin-sidebar{background:var(--ink-2);border-right:1px solid var(--line);padding:28px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.admin-logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;padding:8px 12px;margin-bottom:20px;color:var(--text)}
+.admin-logo span{font-size:11px;font-weight:600;color:var(--violet);display:block;letter-spacing:.1em;text-transform:uppercase}
+.admin-nav{display:flex;flex-direction:column;gap:4px;flex:1}
+.admin-nav-btn{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;background:transparent;border:none;color:var(--text-3);font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;text-align:left;font-family:'DM Sans',sans-serif;width:100%}
+.admin-nav-btn:hover{background:var(--ink-3);color:var(--text)}
+.admin-nav-btn.active{background:rgba(139,92,246,.15);color:var(--violet-2)}
+.admin-main{padding:40px;overflow-y:auto}
+.admin-content{display:flex;flex-direction:column;gap:28px;animation:fadeUp .4s ease}
+.admin-content-header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.admin-page-title{font-size:28px;font-weight:800}
+.admin-section-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin-top:8px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat-card{padding:24px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.stat-icon-el{margin:0 auto;font-size:24px}
+.stat-val-el{font-family:'Syne',sans-serif;font-size:28px;font-weight:800}
+.stat-label-el{font-size:12px;color:var(--text-4);text-transform:uppercase;letter-spacing:.06em}
+.stat-violet .stat-icon-el{color:var(--violet)}
+.stat-aurora .stat-icon-el{color:var(--aurora)}
+.stat-rose .stat-icon-el{color:var(--rose)}
+.stat-sky .stat-icon-el{color:var(--sky)}
+.admin-table{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.admin-table-head,.admin-table-row{display:grid;grid-template-columns:3fr 1fr 1fr 1fr;padding:12px 20px;gap:16px;align-items:center;font-size:13px}
+.admin-table-head{background:var(--ink-3);font-weight:700;color:var(--text-3);border-bottom:1px solid var(--line)}
+.admin-table-row{border-bottom:1px solid var(--line);transition:background .15s}
+.admin-table-row:last-child{border-bottom:none}
+.admin-table-row:hover{background:var(--ink-3)}
+.admin-table-post-title{font-weight:500;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-posts-list{display:flex;flex-direction:column;gap:12px}
+.admin-post-row{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;gap:16px}
+.admin-post-info{flex:1;min-width:0}
+.admin-post-title{font-size:15px;font-weight:600;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-post-meta{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--text-4);flex-wrap:wrap}
+.admin-post-actions{display:flex;gap:8px;flex-shrink:0}
+.admin-action-btn{width:34px;height:34px;border-radius:8px;background:var(--ink-3);border:1px solid var(--line);color:var(--text-3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:16px}
+.admin-action-btn:hover{border-color:var(--violet);color:var(--violet-2)}
+.admin-action-btn.del:hover{border-color:var(--rose);color:var(--rose);background:rgba(244,63,94,.08)}
+.admin-editor{padding:32px;display:flex;flex-direction:column;gap:20px}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.editor-field{display:flex;flex-direction:column;gap:8px}
+.editor-field label{font-size:13px;font-weight:600;color:var(--text-2)}
+.editor-field input,.editor-field select,.editor-field textarea{padding:11px 14px;background:var(--ink-3);border:1px solid var(--line);border-radius:var(--r-md);color:var(--text);font-size:14px;outline:none;transition:border-color .2s;font-family:'JetBrains Mono',monospace;resize:vertical;width:100%}
+.editor-field input:focus,.editor-field select:focus,.editor-field textarea:focus{border-color:var(--violet)}
+.editor-actions{display:flex;justify-content:flex-end;gap:12px;padding-top:8px}
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+.post-layout{grid-template-columns:1fr}
+.toc-sticky{display:none}
+.contact-grid{grid-template-columns:1fr}
+.form-row{grid-template-columns:1fr}
+.admin-page{grid-template-columns:1fr}
+.admin-sidebar{position:static;height:auto;flex-direction:row;flex-wrap:wrap}
+.stats-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+.nav-links,.nav-cta{display:none}
+.hamburger{display:flex}
+.footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+.footer-brand,.footer-nl{grid-column:1/-1}
+.hero-stats{flex-wrap:wrap}
+.hero-stat{padding:16px 20px;flex:1 1 40%}
+.hero-stat:nth-child(2){border-right:none}
+.about-teaser{flex-direction:column}
+.newsletter{padding:40px 24px}
+.nl-form{flex-direction:column}
+}
+@media(max-width:560px){
+.footer-grid{grid-template-columns:1fr}
+.footer-bottom{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- Reading Progress -->
+<div id="progress"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <div class="nav-logo" onclick="navigate('home')">
+      <div class="nav-logo-icon">⚡</div>
+      <span>AK<span class="grad">Bytes</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><span class="nav-link active" data-page="home" onclick="navigate('home')">Home</span></li>
+      <li><span class="nav-link" data-page="blog" onclick="navigate('blog')">Blog</span></li>
+      <li><span class="nav-link" data-page="about" onclick="navigate('about')">About</span></li>
+      <li><span class="nav-link" data-page="contact" onclick="navigate('contact')">Contact</span></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+      <button class="btn btn-primary" style="padding:9px 18px;font-size:13px" onclick="navigate('blog')">Read Blog</button>
+      <button class="hamburger" onclick="toggleMobile()" id="hamburger">☰</button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-inner">
+    <span class="mobile-link active" onclick="navigate('home');toggleMobile()">Home</span>
+    <span class="mobile-link" onclick="navigate('blog');toggleMobile()">Blog</span>
+    <span class="mobile-link" onclick="navigate('about');toggleMobile()">About</span>
+    <span class="mobile-link" onclick="navigate('contact');toggleMobile()">Contact</span>
+    <button class="btn btn-primary" style="margin-top:12px" onclick="navigate('blog');toggleMobile()">Read Blog</button>
+  </div>
+</div>
+
+<!-- ========== HOME PAGE ========== -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-badge fade-up">✨ Written by a CSE student, for students</div>
+      <h1 class="hero-title fade-up" style="animation-delay:.1s">Learn Fast.<br><span class="grad">Grow Faster.</span></h1>
+      <p class="hero-sub fade-up" style="animation-delay:.2s">Real talk on DSA, Placements, AI, Web Dev, and Career Growth — no fluff, no paywalls. I'm Akanksha, a B.Tech CSE student sharing everything that actually works.</p>
+      <div class="hero-actions fade-up" style="animation-delay:.3s">
+        <button class="btn btn-primary" style="padding:14px 28px;font-size:15px" onclick="navigate('blog')">Explore Articles →</button>
+        <button class="btn btn-ghost" onclick="navigate('about')">My Story</button>
+      </div>
+      <div class="hero-stats fade-up" style="animation-delay:.4s">
+        <div class="hero-stat"><span class="stat-icon">📚</span><span class="stat-val">50+</span><span class="stat-label">Articles</span></div>
+        <div class="hero-stat"><span class="stat-icon">👥</span><span class="stat-val">12k+</span><span class="stat-label">Monthly Readers</span></div>
+        <div class="hero-stat"><span class="stat-icon">⭐</span><span class="stat-val">4.9★</span><span class="stat-label">Avg. Rating</span></div>
+        <div class="hero-stat"><span class="stat-icon">📈</span><span class="stat-val">90%</span><span class="stat-label">Placement Rate</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Browse by Topic</h2>
+        <span class="section-link" onclick="navigate('blog')">View all →</span>
+      </div>
+      <div class="cats-grid" id="homeCats"></div>
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">📈 Featured</div>
+          <h2 class="section-title">Must-Read Articles</h2>
+        </div>
+        <span class="section-link" onclick="navigate('blog')">All posts →</span>
+      </div>
+      <div class="posts-grid" id="featuredPosts"></div>
+    </div>
+  </section>
+
+  <!-- Latest -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">✨ Latest</div>
+          <h2 class="section-title">Fresh from the Blog</h2>
+        </div>
+        <span class="section-link" onclick="navigate('blog')">See more →</span>
+      </div>
+      <div class="posts-grid" id="latestPosts"></div>
+    </div>
+  </section>
+
+  <!-- About Teaser -->
+  <section class="section">
+    <div class="container">
+      <div class="about-teaser card">
+        <div class="teaser-avatar">AK</div>
+        <div class="teaser-text">
+          <h3>Hey, I'm Akanksha 👋</h3>
+          <p>B.Tech CSE student who's obsessed with learning, building things, and helping other students avoid the mistakes I made. This blog is my way of giving back — honest, practical, student-to-student content.</p>
+          <button class="btn btn-ghost" style="margin-top:12px" onclick="navigate('about')">Read my story →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section">
+    <div class="container" id="homeNewsletter"></div>
+  </section>
+</div>
+
+<!-- ========== BLOG LIST ========== -->
+<div id="page-blog" class="page">
+  <div class="blog-list-page">
+    <div class="container">
+      <div class="blog-list-header">
+        <div class="section-eyebrow" style="margin-bottom:8px">📚 All Articles</div>
+        <h1 class="blog-list-title" id="blogListTitle">Every Article</h1>
+        <p class="blog-list-sub" id="blogListSub"></p>
+      </div>
+      <div class="controls">
+        <div class="search-wrap">
+          <span class="search-icon-el">🔍</span>
+          <input type="text" placeholder="Search articles, topics, tags..." id="searchInput" oninput="filterPosts()"/>
+        </div>
+        <div class="sort-group">
+          <span style="font-size:14px;color:var(--text-3)">⚙️</span>
+          <button class="sort-btn active" onclick="setSort('latest',this)">Latest</button>
+          <button class="sort-btn" onclick="setSort('popular',this)">Most Popular</button>
+          <button class="sort-btn" onclick="setSort('liked',this)">Most Liked</button>
+        </div>
+      </div>
+      <div class="cat-filters" id="catFilters"></div>
+      <div class="posts-grid" id="blogPostsGrid"></div>
+      <div class="no-results" id="noResults" style="display:none">
+        <span style="font-size:48px">🔍</span>
+        <h3>No articles found</h3>
+        <p>Try a different search term or category.</p>
+        <button class="btn btn-ghost" onclick="clearFilters()">Clear filters</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SINGLE POST ========== -->
+<div id="page-post" class="page">
+  <div id="progressBar" style="display:none"></div>
+  <div class="post-page">
+    <div class="container">
+      <div class="post-layout">
+        <aside>
+          <div class="toc-sticky">
+            <span class="toc-back" onclick="navigate('blog')">← All Posts</span>
+            <div id="tocContainer"></div>
+          </div>
+        </aside>
+        <article id="postContent"></article>
+      </div>
+    </div>
+    <div id="relatedSection"></div>
+    <div class="container" id="postNewsletter"></div>
+  </div>
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+</div>
+
+<!-- ========== ABOUT ========== -->
+<div id="page-about" class="page">
+  <div class="about-page">
+    <section class="about-hero">
+      <div class="about-orb"></div>
+      <div class="container about-hero-inner">
+        <div class="about-av-wrap">
+          <div class="about-av">AK</div>
+          <div class="about-av-ring"></div>
+        </div>
+        <div class="about-hero-text">
+          <div class="tag aurora" style="margin-bottom:16px">🎓 B.Tech CSE Student</div>
+          <h1>Hi, I'm <span class="grad">Akanksha Kumari</span></h1>
+          <p class="about-tagline">Developer. Writer. Student. Helping 12,000+ students navigate college, code, and careers.</p>
+          <div class="about-actions">
+            <button class="btn btn-primary" onclick="navigate('blog')">Read My Articles →</button>
+            <button class="btn btn-ghost" onclick="navigate('contact')">Say Hello</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="container about-body">
+      <section class="about-section">
+        <div class="about-section-label">📖 My Story</div>
+        <h2>Why I Started AKBytes</h2>
+        <div class="about-prose">
+          <p>When I entered my B.Tech CSE program, I was overwhelmed. Everyone around me seemed to know something I didn't. DSA felt like a foreign language. Placement prep was a maze. And every "resource" online was either too basic or too expensive.</p>
+          <p>So I started doing what I always did when confused — I documented everything. My notes, my mistakes, what worked, what didn't. I started sharing those notes with friends. Then friends of friends. And eventually, this blog was born.</p>
+          <p>AKBytes is everything I wish had existed when I started: honest, practical, student-written content on DSA, placements, AI tools, web development, and staying sane in college. No corporate-speak. No "hustle culture" toxicity. Just real advice from someone a few steps ahead on the same path.</p>
+          <p>My goal is simple: make every CS student's journey a little less confusing and a lot more intentional. If one article here helps you crack an interview, build your first project, or just feel less lost — that's enough for me.</p>
+        </div>
+      </section>
+      <section class="about-section">
+        <div class="about-section-label">💻 Tech Stack</div>
+        <h2>What I Work With</h2>
+        <div class="skills-wrap">
+          ${['React','Node.js','Python','DSA','Machine Learning','MongoDB','Tailwind CSS','Git','TypeScript','Next.js'].map(s=>`<span class="skill-chip">${s}</span>`).join('')}
+        </div>
+      </section>
+      <section class="about-section">
+        <div class="about-section-label">🎯 Philosophy</div>
+        <h2>The AKBytes Philosophy</h2>
+        <div class="values-grid">
+          <div class="value-card card"><div class="value-icon">💻</div><h3>No-Fluff Content</h3><p>Every article is practical. If it doesn't help you do or understand something real, it doesn't get published.</p></div>
+          <div class="value-card card"><div class="value-icon">🧠</div><h3>Student Perspective</h3><p>I write from inside the trenches. I'm going through placements too — so you get honest, current advice.</p></div>
+          <div class="value-card card"><div class="value-icon">🚀</div><h3>Career-First Focus</h3><p>Everything here is designed to help you grow professionally — whether that's landing a job or building something great.</p></div>
+          <div class="value-card card"><div class="value-icon">❤️</div><h3>Free, Always</h3><p>No paywalls, no "premium" content. Everything I've learned will stay free for students who need it.</p></div>
+        </div>
+      </section>
+      <section class="about-cta card">
+        <h2>Want to work together?</h2>
+        <p>I'm open to collaborations, guest posts, and opportunities in development and content. Let's connect.</p>
+        <button class="btn btn-primary" onclick="navigate('contact')">Get in Touch →</button>
+      </section>
+      <div id="aboutNewsletter"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CONTACT ========== -->
+<div id="page-contact" class="page">
+  <div class="contact-page">
+    <div class="contact-orb"></div>
+    <div class="container">
+      <div class="contact-header">
+        <div class="tag aurora" style="margin-bottom:16px;display:inline-flex">✉️ Get in Touch</div>
+        <h1>Let's <span class="grad">Connect</span></h1>
+        <p>Have a question, collaboration idea, or just want to say hi? I'd love to hear from you.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="card contact-info-card">
+            <h3>Find Me Online</h3>
+            <div class="socials-list">
+              <div class="social-item"><div class="social-icon" style="color:#1DA1F2">🐦</div><div><div class="social-label">Twitter</div><div class="social-handle">@akanksha_dev</div></div></div>
+              <div class="social-item"><div class="social-icon" style="color:#0A66C2">💼</div><div><div class="social-label">LinkedIn</div><div class="social-handle">Akanksha Kumari</div></div></div>
+              <div class="social-item"><div class="social-icon">🐙</div><div><div class="social-label">GitHub</div><div class="social-handle">akanksha-dev</div></div></div>
+              <div class="social-item"><div class="social-icon" style="color:var(--violet-2)">📧</div><div><div class="social-label">Email</div><div class="social-handle">hello@akbytes.dev</div></div></div>
+            </div>
+          </div>
+          <div class="card contact-info-card">
+            <h3>Quick Info</h3>
+            <div class="meta-list">
+              <div class="meta-item">📍 India · Open to Remote</div>
+              <div class="meta-item">⏰ Usually replies within 24 hours</div>
+              <div class="meta-item">📧 hello@akbytes.dev</div>
+            </div>
+          </div>
+          <div class="card open-to">
+            <h4>Open To:</h4>
+            <ul>
+              <li>✦ Blog collaborations &amp; guest posts</li>
+              <li>✦ Dev project partnerships</li>
+              <li>✦ Mentorship &amp; study groups</li>
+              <li>✦ Campus ambassador programs</li>
+              <li>✦ Content creation opportunities</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card contact-form-card" id="contactFormWrap">
+          <h2>Send a Message</h2>
+          <p class="contact-form-sub">Fill in the form and I'll reply ASAP.</p>
+          <div class="contact-form">
+            <div class="form-row">
+              <div class="form-field"><label>Name *</label><input id="cName" placeholder="Riya Sharma"/></div>
+              <div class="form-field"><label>Email *</label><input id="cEmail" type="email" placeholder="riya@example.com"/></div>
+            </div>
+            <div class="form-field"><label>Subject</label><input id="cSubject" placeholder="Collaboration idea / Question / Feedback"/></div>
+            <div class="form-field"><label>Message *</label><textarea id="cMessage" rows="6" placeholder="Hey Akanksha, I wanted to ask about..."></textarea></div>
+            <button class="btn btn-primary" style="width:100%;padding:14px" onclick="submitContact()">📨 Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container" style="margin-top:40px" id="contactNewsletter"></div>
+  </div>
+</div>
+
+<!-- ========== ADMIN ========== -->
+<div id="page-admin" class="page">
+  <div id="adminLoginWrap" class="admin-login-page">
+    <div class="card admin-login-card al-card">
+      <div class="al-icon">🔐</div>
+      <h2>Admin Access</h2>
+      <p>Enter the admin password to continue.</p>
+      <input type="password" id="adminPw" placeholder="Password" onkeydown="if(event.key==='Enter')adminLogin()"/>
+      <div id="adminPwError" class="al-error" style="display:none">Incorrect password</div>
+      <button class="btn btn-primary" style="width:100%" onclick="adminLogin()">🔑 Sign In</button>
+      <p class="al-hint">Demo password: <code>akbytes2024</code></p>
+    </div>
+  </div>
+  <div id="adminDashWrap" class="admin-page" style="display:none">
+    <aside class="admin-sidebar">
+      <div class="admin-logo">⚡ AKBytes <span>Admin</span></div>
+      <nav class="admin-nav">
+        <button class="admin-nav-btn active" onclick="adminTab('dashboard',this)">📊 Dashboard</button>
+        <button class="admin-nav-btn" onclick="adminTab('posts',this)">📝 All Posts</button>
+        <button class="admin-nav-btn" onclick="adminTab('create',this)">✏️ New Post</button>
+      </nav>
+      <button class="btn btn-ghost admin-action-btn" style="margin-top:auto;width:100%;justify-content:center" onclick="adminLogout()">Sign Out</button>
+    </aside>
+    <main class="admin-main">
+      <div id="adminTabContent"></div>
+    </main>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="mainFooter">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><div class="footer-logo-icon">⚡</div>AK<span class="grad">Bytes</span></div>
+        <p class="footer-tagline">Tech, DSA, Placements &amp; Career Growth — written for students, by a student.</p>
+        <div class="footer-socials">
+          <div class="footer-social">🐦</div>
+          <div class="footer-social">🐙</div>
+          <div class="footer-social">💼</div>
+          <div class="footer-social">📧</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><span onclick="navigate('home')">Home</span></li>
+          <li><span onclick="navigate('blog')">All Posts</span></li>
+          <li><span onclick="navigate('about')">About</span></li>
+          <li><span onclick="navigate('contact')">Contact</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Topics</h4>
+        <ul>
+          <li><span onclick="navigate('blog')">DSA &amp; Algorithms</span></li>
+          <li><span onclick="navigate('blog')">Placements</span></li>
+          <li><span onclick="navigate('blog')">AI / ML</span></li>
+          <li><span onclick="navigate('blog')">Web Dev</span></li>
+          <li><span onclick="navigate('blog')">Productivity</span></li>
+        </ul>
+      </div>
+      <div class="footer-nl">
+        <h4>Weekly Digest</h4>
+        <p>One email, every Sunday. No spam, ever.</p>
+        <div class="footer-nl-form">
+          <input type="email" placeholder="you@email.com" id="footerEmail"/>
+          <button class="btn btn-primary" style="padding:10px 16px;font-size:13px;flex-shrink:0" onclick="footerSubscribe()">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 AKBytes · Made with 💜 by Akanksha Kumari</p>
+      <p>B.Tech CSE · Helping students grow since 2024</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+//  DATA
+// ============================================================
+const CATEGORIES = [
+  {id:'dsa',label:'DSA',color:'',emoji:'🧮'},
+  {id:'placement',label:'Placements',color:'aurora',emoji:'🎯'},
+  {id:'ai',label:'AI / ML',color:'sky',emoji:'🤖'},
+  {id:'webdev',label:'Web Dev',color:'',emoji:'💻'},
+  {id:'productivity',label:'Productivity',color:'amber',emoji:'⚡'},
+  {id:'career',label:'Career Growth',color:'rose',emoji:'🚀'},
+  {id:'college',label:'College Life',color:'aurora',emoji:'🎓'},
+  {id:'tutorials',label:'Tutorials',color:'sky',emoji:'📖'},
+];
+
+let POSTS = [
+  {id:1,slug:'crack-placements-90-days',title:'How to Crack Placements in 90 Days (Complete Roadmap)',excerpt:"A brutally honest, battle-tested 90-day plan to go from 'no idea where to start' to bagging your dream offer. Covers DSA, projects, resume, and mock interviews.",content:`## Why 90 Days Is Enough
+
+Most students panic and spend months consuming content without doing anything. The truth? Placement prep is a *skill*, not a knowledge test. 90 focused days beats 18 unfocused months.
+
+Here's my exact blueprint.
+
+---
+
+## Week 1–2: Audit & Foundation
+
+**What to do:**
+- Audit your current skills (DSA, CS fundamentals, projects)
+- Pick ONE language: Java or C++ or Python (stick to it)
+- Set up your coding environment (VS Code, Git, LeetCode account)
+
+**Target:** Solve 20 easy LeetCode problems. Learn Big-O notation.
+
+---
+
+## Week 3–6: Core DSA Sprint
+
+**Topics in order:**
+- Arrays, Strings, Two Pointers
+- Hashing & HashMaps
+- Recursion & Backtracking
+- Stacks, Queues, Linked Lists
+- Binary Search, Sliding Window
+
+**Daily target:** 3–5 problems. Focus on *patterns*, not memorizing solutions.
+
+> 💡 **Pro tip:** After solving, always read the top 2–3 discussions. You'll learn better approaches.
+
+---
+
+## Week 7–10: Advanced DSA + CS Fundamentals
+
+Trees (BFS/DFS), Graphs, Dynamic Programming. Plus DBMS, OS, CN, OOP essentials.
+
+---
+
+## Week 11–12: Resume & Projects Polish
+
+- ✅ One page max
+- ✅ 2–3 strong projects with metrics
+- ✅ GitHub green (commit daily)
+- ✅ Skills section: only what you can explain
+
+---
+
+## Week 13: Mock Interviews & Applications
+
+Do 10+ mock interviews. Apply to 20+ companies daily. Prepare STAR-format behavioral answers.
+
+---
+
+## Resources I Actually Used
+
+| Resource | What for |
+|---|---|
+| Striver's A2Z Sheet | DSA structure |
+| NeetCode 150 | Pattern-based prep |
+| CS50 | Fundamentals refresh |
+| Pramp | Mock interviews |
+
+**Start today. Not Monday. Today.**`,category:'placement',tags:['placements','dsa','career','interview'],author:'Akanksha Kumari',date:'2024-12-01',readTime:9,views:4821,likes:312,featured:true},
+  {id:2,slug:'best-dsa-roadmap',title:'The Only DSA Roadmap You Need in 2024',excerpt:"Stop jumping between random YouTube playlists. Here's a structured, topic-by-topic DSA roadmap with the best resources for each — used by thousands of placed students.",content:`## Stop Being Lost. Start Being Systematic.
+
+DSA is the *lingua franca* of technical interviews. But most students learn it wrong — randomly, without structure.
+
+---
+
+## Phase 1: Linear Data Structures (3 weeks)
+
+**Arrays & Strings:** Two pointers, sliding window, rotation. Key: Two Sum, Kadane's algorithm.
+
+**Linked Lists:** Reversal, cycle detection (Floyd's), merge sorted lists.
+
+**Stacks & Queues:** Monotonic stack, queue using stacks. Key: Valid Parentheses, Daily Temperatures.
+
+**Hashing:** HashMap, HashSet, frequency counting. Key: Group Anagrams, LRU Cache.
+
+---
+
+## Phase 2: Non-Linear Data Structures (3 weeks)
+
+**Trees:** Binary Tree traversals, BST operations, LCA, Serialize/Deserialize.
+
+**Heaps:** Min-heap, max-heap, Top K elements.
+
+**Graphs:** BFS, DFS, topological sort, Union Find, Dijkstra's. Key: Number of Islands, Course Schedule.
+
+**Tries:** Insert, search, prefix matching. Key: Word Search, Auto-complete.
+
+---
+
+## Phase 3: Algorithms (4 weeks)
+
+**Sorting & Searching:** Merge sort, Quick sort, Binary search variants.
+
+**Recursion & Backtracking:** Subsets, Permutations, N-Queens, Sudoku Solver.
+
+**Dynamic Programming (start order):**
+- Fibonacci variants
+- 0/1 Knapsack
+- Longest Common Subsequence
+- Coin Change
+- Grid DP
+
+---
+
+## Practice Strategy
+
+\`\`\`
+Week 1-4:   LeetCode Easy  (30 problems)
+Week 5-10:  LeetCode Medium (60 problems)
+Week 11-16: LeetCode Hard   (20 problems)
+\`\`\`
+
+**Sheets to follow:** Striver's A2Z (most comprehensive) or NeetCode 150 (pattern-focused).
+
+---
+
+## The Pattern Recognition Secret
+
+After 100+ problems you'll see most mediums are: Two Pointers, Sliding Window, BFS/DFS, DP, or Binary Search on Answer. Train yourself to identify the pattern first.`,category:'dsa',tags:['dsa','algorithms','leetcode','interview'],author:'Akanksha Kumari',date:'2024-11-15',readTime:11,views:6230,likes:445,featured:true},
+  {id:3,slug:'react-projects-resume',title:'7 React Projects That Will Make Recruiters Notice Your Resume',excerpt:'Not all projects are equal. These 7 React projects demonstrate real skills — state management, APIs, performance, deployment — and are exactly what hiring managers look for.',content:`## Projects That Actually Get You Hired
+
+Your GitHub shouldn't look like a tutorial cemetery. Recruiters open 50 resumes a day. The ones that get callbacks have projects that show *judgment*, not just syntax knowledge.
+
+---
+
+## 1. 🔐 Auth + CRUD App (Foundation Tier)
+
+Full-stack app with JWT auth, CRUD operations, protected routes.
+
+**Stack:** React + Node.js + MongoDB + JWT
+
+Demonstrates: full request lifecycle, auth flows, security basics.
+
+**Stand out tip:** Add role-based access (admin vs user).
+
+---
+
+## 2. 🤖 AI-Powered App (High Impact)
+
+A tool wrapping an LLM API — resume reviewer, code explainer, quiz generator.
+
+**Stack:** React + Vite + OpenAI API / Gemini API
+
+**Stand out tip:** Add streaming responses. Shows you know UX and async patterns.
+
+---
+
+## 3. 📊 Real-Time Dashboard
+
+Live data — stock prices, GitHub stats, weather, analytics.
+
+**Stack:** React + WebSockets + Chart.js/Recharts
+
+---
+
+## 4. 🛒 E-commerce with Real Payments
+
+Product listing, cart, checkout with Stripe integration.
+
+**Stack:** React + Context/Zustand + Stripe API
+
+Don't build this without Stripe. Fake checkouts are weak.
+
+---
+
+## 5. 🧠 DSA Visualizer (Unique & Memorable)
+
+Visual animations of sorting, pathfinding, BST operations.
+
+**Stack:** React + Canvas/SVG + pure logic
+
+This one is rare. Most students can't build it. That's exactly why you should.
+
+---
+
+## The Presentation Formula
+
+\`\`\`
+[Action verb] + [What] + [Tech] + [Metric]
+
+"Built an AI resume reviewer using React + OpenAI API,
+ reducing review time by 80% vs manual review"
+\`\`\`
+
+---
+
+## Deployment Checklist
+
+- ✅ Live URL (Vercel/Netlify)
+- ✅ Clean README with screenshots
+- ✅ Mobile responsive
+- ✅ No console.logs in production
+
+A project that isn't deployed doesn't exist.`,category:'webdev',tags:['react','projects','resume','frontend'],author:'Akanksha Kumari',date:'2024-11-28',readTime:8,views:3940,likes:267,featured:true},
+  {id:4,slug:'ai-tools-every-student',title:'AI Tools Every CS Student Should Be Using in 2024',excerpt:'Most students are still Googling everything. Here are the AI tools that are genuinely transforming how smart students learn, build, and get ahead.',content:`## The Students Using AI Right Are 10x More Productive
+
+AI tools aren't cheating. They're leverage. The students who'll thrive in the next 5 years are those who learn to work *with* AI, not against it.
+
+---
+
+## 🧠 Learning & Understanding
+
+**ChatGPT / Claude:** Explaining concepts, debugging, Socratic tutoring. Ask it to quiz you after studying.
+
+**Perplexity AI:** Research with citations. Better than ChatGPT for reliable, sourced info.
+
+---
+
+## 💻 Coding & Development
+
+**GitHub Copilot (Free for students!)** Use it to avoid boring boilerplate — focus your energy on the thinking parts. Get it via GitHub Student Developer Pack.
+
+**Cursor IDE:** VS Code with GPT-4 built in. Tab completion that actually understands context.
+
+**v0 by Vercel:** "Create a dark-mode card component with gradient border" → production-quality Tailwind + React in seconds.
+
+---
+
+## 📝 Writing & Content
+
+**Notion AI:** Paste messy lecture notes → "Summarize into bullet points" → clean study material in 10 seconds.
+
+**Grammarly:** Not optional for non-native English writers going for global jobs.
+
+---
+
+## ⚠️ The One Rule
+
+These tools amplify your skills. They don't replace them.
+
+Use AI to:
+- ✅ Understand faster
+- ✅ Automate boring parts
+- ✅ Get unstuck quickly
+
+Don't use AI to:
+- ❌ Skip understanding fundamentals
+- ❌ Submit work you don't understand
+- ❌ Replace your actual thinking
+
+The students who use AI as a crutch will be outcompeted by the students who use AI as a superpower.`,category:'ai',tags:['ai','tools','productivity','students'],author:'Akanksha Kumari',date:'2024-12-05',readTime:7,views:5100,likes:389,featured:false},
+  {id:5,slug:'stay-productive-college',title:"How I Stay Productive in College (Without Burning Out)",excerpt:"College is chaotic — assignments, labs, placements, projects, social life. Here's the exact system I use to stay productive without losing my mind.",content:`## The Chaos Is The Point
+
+College productivity advice online is mostly written by people who've forgotten what college is actually like.
+
+Here's a system that works *within* the chaos, not against it.
+
+---
+
+## The Core Philosophy: Systems Over Willpower
+
+Willpower is a limited resource. Systems don't require willpower. They just run.
+
+---
+
+## Layer 1: The Weekly Capture
+
+Every Sunday, spend 20 minutes on a "Weekly Dump":
+- What's due this week
+- What I *want* to make progress on
+- Non-negotiable commitments
+
+Dump everything into Notion. No prioritization yet — just capture.
+
+---
+
+## Layer 2: The Daily 3
+
+Each morning (5 minutes), pick **exactly 3 tasks**:
+- Task 1: Most important / hardest (do this first)
+- Task 2: Medium effort
+- Task 3: Easy / quick
+
+If you do those 3 things, the day is a success.
+
+---
+
+## Layer 3: Time Blocking (Loose Version)
+
+\`\`\`
+Morning (8am–12pm):  Deep work only
+Afternoon (2pm–5pm): Classes, assignments
+Evening (7pm–9pm):   Optional project / rest
+\`\`\`
+
+Protect mornings for deep work.
+
+---
+
+## Layer 4: The Anti-Procrastination Protocol
+
+**The 2-Minute Rule:** If it takes under 2 minutes, do it now.
+
+**The "Just Open It" Rule:** Open the LeetCode tab. Don't solve it yet. Starting is 90% of the battle.
+
+---
+
+## The Burnout Prevention Protocol
+
+**Weekly:** 1 full day with no productivity guilt.
+**Daily:** 30-minute walk (non-negotiable).
+**Monthly:** Review what's working, cut what isn't.
+
+The most productive people I know show up consistently, even on bad days. They do *something* rather than waiting for motivation.`,category:'productivity',tags:['productivity','college','study','habits'],author:'Akanksha Kumari',date:'2024-11-20',readTime:7,views:2980,likes:198,featured:false},
+  {id:6,slug:'system-design-basics',title:'System Design Basics Every CS Student Should Know',excerpt:"You don't need 5 years of experience to understand system design. Here's a beginner-friendly breakdown of the concepts that actually come up in interviews.",content:`## System Design Isn't As Scary As It Looks
+
+Most students avoid system design until their final year — and then panic. The fundamentals are learnable in a few weeks.
+
+---
+
+## Core Concepts
+
+**Horizontal vs Vertical Scaling:** Vertical = make the server bigger. Horizontal = add more servers. Horizontal scales better but needs load balancing.
+
+**Load Balancers:** Distribute requests across multiple servers. Algorithms: Round Robin, Least Connections, IP Hash.
+
+**Caching:** Store frequent data in fast memory (Redis, Memcached). Cache-aside, write-through, write-back.
+
+**SQL vs NoSQL:** SQL for ACID compliance, complex queries. NoSQL for schema-less, horizontal scaling. Most apps need SQL.
+
+**CDN:** Serve static assets from servers close to the user. Reduces latency.
+
+**Message Queues:** Async communication between services (Kafka, RabbitMQ). Handles traffic spikes.
+
+---
+
+## The Interview Framework
+
+\`\`\`
+1. Clarify requirements (5 mins)
+   - Functional: what does it do?
+   - Non-functional: scale? latency?
+
+2. Back-of-envelope estimates (3 mins)
+   - Users, requests/sec, storage
+
+3. High-level design (10 mins)
+   - Client → LB → Servers → Cache → DB
+
+4. Deep dive (15 mins)
+   - 2–3 interesting components
+
+5. Wrap up (5 mins)
+   - Bottlenecks, trade-offs
+\`\`\`
+
+---
+
+## Resources
+
+- **ByteByteGo** (YouTube) — visual, beginner-friendly
+- **System Design Primer** (GitHub) — free, comprehensive
+- **Grokking System Design** — structured course
+- **DDIA** (Designing Data-Intensive Applications) — the bible`,category:'tutorials',tags:['system design','interview','backend','architecture'],author:'Akanksha Kumari',date:'2024-12-10',readTime:10,views:3200,likes:221,featured:false},
+];
+
+// ============================================================
+//  STATE
+// ============================================================
+let currentPage = 'home';
+let currentPostSlug = null;
+let activeCategory = 'all';
+let activeSort = 'latest';
+let searchQuery = '';
+let isLiked = {};
+let isBookmarked = {};
+let theme = localStorage.getItem('akbytes-theme') || 'dark';
+let mobileOpen = false;
+let adminAuthed = false;
+let adminTab_ = 'dashboard';
+const ADMIN_PASS = 'akbytes2024';
+
+// ============================================================
+//  INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  applyTheme();
+  renderHomePage();
+  renderBlogFilters();
+  renderPostsGrid();
+  renderAboutNewsletter();
+  renderContactNewsletter();
+  window.addEventListener('scroll', handleScroll);
+});
+
+// ============================================================
+//  NAVIGATION
+// ============================================================
+function navigate(page, slug) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link,.mobile-link').forEach(l => l.classList.remove('active'));
+
+  currentPage = page;
+  currentPostSlug = slug || null;
+  window.scrollTo(0, 0);
+
+  const pageEl = document.getElementById('page-' + (slug ? 'post' : page));
+  if (pageEl) pageEl.classList.add('active');
+
+  document.querySelectorAll('[data-page="'+page+'"]').forEach(l => l.classList.add('active'));
+
+  const footer = document.getElementById('mainFooter');
+  footer.style.display = page === 'admin' ? 'none' : '';
+
+  if (page === 'post' && slug) {
+    renderPost(slug);
+  } else if (page === 'blog') {
+    renderPostsGrid();
+  } else if (page === 'admin') {
+    renderAdmin();
+  }
+}
+
+// ============================================================
+//  THEME
+// ============================================================
+function toggleTheme() {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('akbytes-theme', theme);
+  applyTheme();
+}
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('themeBtn').textContent = theme === 'dark' ? '🌙' : '☀️';
+}
+
+// ============================================================
+//  MOBILE MENU
+// ============================================================
+function toggleMobile() {
+  mobileOpen = !mobileOpen;
+  document.getElementById('mobileMenu').classList.toggle('open', mobileOpen);
+  document.getElementById('hamburger').textContent = mobileOpen ? '✕' : '☰';
+}
+
+// ============================================================
+//  SCROLL
+// ============================================================
+function handleScroll() {
+  const scrolled = window.scrollY;
+  document.getElementById('navbar').classList.toggle('scrolled', scrolled > 20);
+  if (currentPage === 'post') {
+    const el = document.documentElement;
+    const pct = (el.scrollTop / (el.scrollHeight - el.clientHeight)) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+    const bt = document.getElementById('backTop');
+    bt.style.display = scrolled > 400 ? 'flex' : 'none';
+  } else {
+    document.getElementById('progress').style.width = '0';
+  }
+}
+
+// ============================================================
+//  HOME PAGE
+// ============================================================
+function renderHomePage() {
+  // Categories
+  const catsEl = document.getElementById('homeCats');
+  if (catsEl) catsEl.innerHTML = CATEGORIES.map(c =>
+    `<span class="cat-chip tag ${c.color}" onclick="navigate('blog');filterByCat('${c.id}')">${c.emoji} ${c.label}</span>`
+  ).join('');
+  // Featured
+  const feat = POSTS.filter(p => p.featured);
+  document.getElementById('featuredPosts').innerHTML = feat.map((p,i) => postCardHTML(p,i)).join('');
+  // Latest
+  document.getElementById('latestPosts').innerHTML = POSTS.slice(0,6).map((p,i) => postCardHTML(p,i)).join('');
+  // Newsletter
+  document.getElementById('homeNewsletter').innerHTML = newsletterHTML('home');
+}
+
+// ============================================================
+//  POST CARD HTML
+// ============================================================
+const COVERS = [
+  'linear-gradient(135deg,#1a0533 0%,#0d1a33 50%,#001a33 100%)',
+  'linear-gradient(135deg,#0d1a33 0%,#001a20 50%,#0a0a0f 100%)',
+  'linear-gradient(135deg,#1a0d33 0%,#0d001a 50%,#33001a 100%)',
+  'linear-gradient(135deg,#001a33 0%,#1a0d33 50%,#001a20 100%)',
+  'linear-gradient(135deg,#0a1a00 0%,#001a33 50%,#1a0d00 100%)',
+  'linear-gradient(135deg,#33000d 0%,#0d0033 50%,#001a33 100%)',
+];
+function getCat(id) { return CATEGORIES.find(c => c.id === id) || {id,label:id,color:'',emoji:'📌'}; }
+function fmtDate(str) { return new Date(str).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }
+function fmtNum(n) { return n >= 1000 ? (n/1000).toFixed(1)+'k' : n; }
+
+function postCardHTML(post, idx=0) {
+  const cat = getCat(post.category);
+  const bg = COVERS[post.id % COVERS.length];
+  return `
+  <div class="post-card card" onclick="navigate('post','${post.slug}')" style="animation-delay:${idx*0.08}s">
+    <div class="card-cover" style="background:${bg}">
+      <span class="card-emoji">${cat.emoji}</span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="tag ${cat.color}">${cat.label}</span>
+        <span class="card-date">${fmtDate(post.date)}</span>
+      </div>
+      <h3 class="card-title">${post.title}</h3>
+      <p class="card-excerpt">${post.excerpt}</p>
+      <div class="card-footer">
+        <div class="card-stats">
+          <span>⏱ ${post.readTime} min</span>
+          <span>👁 ${fmtNum(post.views)}</span>
+          <span>❤️ ${post.likes}</span>
+        </div>
+        <span class="card-read">Read →</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+//  BLOG LIST
+// ============================================================
+function renderBlogFilters() {
+  const cf = document.getElementById('catFilters');
+  if (!cf) return;
+  cf.innerHTML = `<button class="cat-filter-btn active" onclick="filterByCat('all',this)">All</button>` +
+    CATEGORIES.map(c => `<button class="cat-filter-btn" onclick="filterByCat('${c.id}',this)">${c.emoji} ${c.label}</button>`).join('');
+}
+function filterByCat(catId, btn) {
+  activeCategory = catId;
+  document.querySelectorAll('.cat-filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderPostsGrid();
+  const title = document.getElementById('blogListTitle');
+  if (title) title.textContent = catId === 'all' ? 'Every Article' : (getCat(catId).label || catId);
+}
+function setSort(s, btn) {
+  activeSort = s;
+  document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPostsGrid();
+}
+function filterPosts() {
+  searchQuery = document.getElementById('searchInput').value;
+  renderPostsGrid();
+}
+function clearFilters() {
+  activeCategory = 'all';
+  activeSort = 'latest';
+  searchQuery = '';
+  document.getElementById('searchInput').value = '';
+  renderBlogFilters();
+  renderPostsGrid();
+}
+function renderPostsGrid() {
+  let posts = [...POSTS];
+  if (activeCategory !== 'all') posts = posts.filter(p => p.category === activeCategory);
+  if (searchQuery.trim()) {
+    const q = searchQuery.toLowerCase();
+    posts = posts.filter(p => p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q) || p.tags.some(t => t.includes(q)));
+  }
+  if (activeSort === 'popular') posts.sort((a,b) => b.views - a.views);
+  else if (activeSort === 'liked') posts.sort((a,b) => b.likes - a.likes);
+  else posts.sort((a,b) => new Date(b.date) - new Date(a.date));
+
+  const grid = document.getElementById('blogPostsGrid');
+  const noRes = document.getElementById('noResults');
+  const sub = document.getElementById('blogListSub');
+  if (!grid) return;
+  if (sub) sub.textContent = posts.length + ' article' + (posts.length !== 1 ? 's' : '') + ' · honest, practical, student-tested';
+  if (posts.length === 0) {
+    grid.innerHTML = '';
+    noRes.style.display = 'flex';
+  } else {
+    noRes.style.display = 'none';
+    grid.innerHTML = posts.map((p,i) => postCardHTML(p,i)).join('');
+  }
+}
+
+// ============================================================
+//  SINGLE POST
+// ============================================================
+function renderPost(slug) {
+  const post = POSTS.find(p => p.slug === slug);
+  if (!post) return;
+  const cat = getCat(post.category);
+  const bg = COVERS[post.id % COVERS.length];
+  const liked = isLiked[post.id];
+  const bookmarked = isBookmarked[post.id];
+
+  // TOC
+  const toc = buildTOC(post.content);
+  document.getElementById('tocContainer').innerHTML = toc.length ? `
+    <div class="toc-title-el">Contents</div>
+    <ul class="toc-list-el">
+      ${toc.map(h => `<li><a class="toc-a" href="#${h.id}" onclick="event.preventDefault();document.getElementById('${h.id}')&&document.getElementById('${h.id}').scrollIntoView({behavior:'smooth'})">${h.text}</a></li>`).join('')}
+    </ul>` : '';
+
+  // Post content
+  document.getElementById('postContent').innerHTML = `
+    <div class="post-meta-row">
+      <span class="tag ${cat.color}">${cat.emoji} ${cat.label}</span>
+      <span class="post-date-el">${fmtDate(post.date)}</span>
+    </div>
+    <h1 class="post-title-el">${post.title}</h1>
+    <p class="post-excerpt-el">${post.excerpt}</p>
+    <div class="post-info">
+      <div class="post-author">
+        <div class="author-av">AK</div>
+        <div><div class="author-name">${post.author}</div><div class="author-role">B.Tech CSE · Developer · Writer</div></div>
+      </div>
+      <div class="post-stats-row">
+        <span>⏱ ${post.readTime} min read</span>
+        <span>👁 ${post.views.toLocaleString()}</span>
+        <span>❤️ ${post.likes + (liked ? 1 : 0)}</span>
+      </div>
+    </div>
+    <div class="post-cover" style="background:${bg}">
+      <span class="post-cover-emoji">${cat.emoji}</span>
+      <div class="post-cover-glow"></div>
+    </div>
+    <div class="post-tags">
+      ${post.tags.map(t => `<span class="tag" style="font-size:12px">#${t}</span>`).join('')}
+    </div>
+    <div class="prose">${renderMarkdown(post.content)}</div>
+    <div class="post-actions">
+      <button class="action-btn ${liked?'active':''}" onclick="toggleLike(${post.id})">
+        ${liked?'❤️':'🤍'} <span id="likeCount-${post.id}">${post.likes + (liked?1:0)} Likes</span>
+      </button>
+      <button class="action-btn ${bookmarked?'active':''}" onclick="toggleBookmark(${post.id})">
+        ${bookmarked?'🔖':'📌'} <span id="bkmkLabel-${post.id}">${bookmarked?'Saved':'Save'}</span>
+      </button>
+      <div class="action-divider"></div>
+      <span style="font-size:13px;color:var(--text-3)">🔗 Share:</span>
+      <button class="action-btn" onclick="copyPostLink()">🔗 <span id="copyLabel">Copy link</span></button>
+    </div>
+    <div class="comments-section">
+      <h3 class="comments-title">💬 <span id="commentCount">2</span> Comments</h3>
+      <div class="comments-list" id="commentsList">
+        <div class="comment"><div class="comment-av">R</div><div class="comment-body"><div class="comment-header"><span class="comment-name">Riya Sharma</span><span class="comment-date">2 days ago</span></div><p class="comment-text">This article literally saved my placement prep! Thank you so much Akanksha 🙌</p><button class="comment-like">❤️ 12</button></div></div>
+        <div class="comment"><div class="comment-av">A</div><div class="comment-body"><div class="comment-header"><span class="comment-name">Arjun Mehta</span><span class="comment-date">5 days ago</span></div><p class="comment-text">The roadmap is so well structured. Bookmarked this immediately.</p><button class="comment-like">❤️ 8</button></div></div>
+      </div>
+      <div class="comment-form">
+        <h4>Leave a Comment</h4>
+        <input id="cmtName" placeholder="Your name" style="margin-bottom:8px"/>
+        <textarea id="cmtText" rows="4" placeholder="Share your thoughts..."></textarea>
+        <button class="btn btn-primary" style="align-self:flex-start;margin-top:4px" onclick="postComment()">Post Comment</button>
+      </div>
+    </div>`;
+
+  // Related posts
+  const related = POSTS.filter(p => p.slug !== slug && (p.category === post.category || p.tags.some(t => post.tags.includes(t)))).slice(0,3);
+  document.getElementById('relatedSection').innerHTML = related.length ? `
+    <div class="related-section">
+      <div class="container">
+        <h2 class="related-title">You Might Also Like</h2>
+        <div class="posts-grid">${related.map((p,i)=>postCardHTML(p,i)).join('')}</div>
+      </div>
+    </div>` : '';
+
+  // Newsletter
+  document.getElementById('postNewsletter').innerHTML = newsletterHTML('post');
+}
+
+function toggleLike(id) {
+  isLiked[id] = !isLiked[id];
+  const post = POSTS.find(p => p.id === id);
+  if (!post) return;
+  renderPost(currentPostSlug);
+}
+function toggleBookmark(id) {
+  isBookmarked[id] = !isBookmarked[id];
+  renderPost(currentPostSlug);
+}
+function copyPostLink() {
+  navigator.clipboard.writeText(window.location.href).catch(()=>{});
+  const el = document.getElementById('copyLabel');
+  if (el) { el.textContent = 'Copied!'; setTimeout(() => el.textContent = 'Copy link', 2000); }
+}
+function postComment() {
+  const name = document.getElementById('cmtName')?.value?.trim();
+  const text = document.getElementById('cmtText')?.value?.trim();
+  if (!name || !text) return;
+  const list = document.getElementById('commentsList');
+  const countEl = document.getElementById('commentCount');
+  if (list) {
+    list.innerHTML += `<div class="comment"><div class="comment-av">${name[0].toUpperCase()}</div><div class="comment-body"><div class="comment-header"><span class="comment-name">${name}</span><span class="comment-date">just now</span></div><p class="comment-text">${text}</p><button class="comment-like">❤️ 0</button></div></div>`;
+    if (countEl) countEl.textContent = parseInt(countEl.textContent) + 1;
+    document.getElementById('cmtName').value = '';
+    document.getElementById('cmtText').value = '';
+  }
+}
+
+// ============================================================
+//  MARKDOWN RENDERER
+// ============================================================
+function buildTOC(content) {
+  const headings = [];
+  content.split('\n').forEach(line => {
+    const m = line.match(/^(#{1,3})\s+(.+)/);
+    if (m) {
+      const level = m[1].length;
+      const text = m[2].replace(/\*\*/g,'').replace(/`/g,'');
+      const id = text.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+      headings.push({id,text,level});
+    }
+  });
+  return headings;
+}
+function escH(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function sl(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g,'-'); }
+
+function renderMarkdown(md) {
+  let html = md
+    .replace(/^### (.+)$/gm, (_,t) => `<h3 id="${sl(t)}">${t}</h3>`)
+    .replace(/^## (.+)$/gm,  (_,t) => `<h2 id="${sl(t)}">${t}</h2>`)
+    .replace(/^# (.+)$/gm,   (_,t) => `<h1 id="${sl(t)}">${t}</h1>`)
+    .replace(/```(\w*)\n([\s\S]*?)```/gm, (_,lang,code) => `<pre class="code-block"><code>${escH(code.trim())}</code></pre>`)
+    .replace(/`([^`]+)`/g, '<span class="inline-code">$1</span>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>')
+    .replace(/^---$/gm, '<hr/>')
+    .replace(/^- (.+)$/gm, '<li>$1</li>')
+    .replace(/^\d+\. (.+)$/gm, '<li class="ol-li">$1</li>')
+    .replace(/✅ (.+)/g, '<li>✅ $1</li>')
+    .replace(/❌ (.+)/g, '<li>❌ $1</li>');
+  // Tables
+  html = html.replace(/^\|(.+)\|$/gm, line => {
+    if (line.includes('---')) return '';
+    const cells = line.split('|').filter(Boolean).map(c=>`<td>${c.trim()}</td>`).join('');
+    return `<tr>${cells}</tr>`;
+  });
+  // Wrap paragraphs
+  const blocks = html.split('\n\n').map(block => {
+    if (!block.trim()) return '';
+    if (/^<(h[1-6]|pre|blockquote|hr|li|tr|ul|ol)/.test(block.trim())) return block;
+    return `<p>${block.replace(/\n/g,'<br/>')}</p>`;
+  });
+  html = blocks.join('\n');
+  // Wrap li/ol in ul
+  html = html.replace(/(<li(?! class="ol).*?<\/li>[\n]?)+/gs, m => `<ul>${m}</ul>`);
+  html = html.replace(/(<li class="ol-li".*?<\/li>[\n]?)+/gs, m => `<ol>${m}</ol>`);
+  html = html.replace(/(<tr>.*?<\/tr>[\n]?)+/gs, m => `<table>${m}</table>`);
+  return html;
+}
+
+// ============================================================
+//  NEWSLETTER
+// ============================================================
+function newsletterHTML(id) {
+  return `
+  <div class="newsletter">
+    <div class="nl-glow"></div>
+    <div class="nl-inner">
+      <div class="nl-icon">📧</div>
+      <div class="nl-text">
+        <h2>Stay Ahead. Every Sunday.</h2>
+        <p>Get curated articles on DSA, placements, AI tools, and career tips — straight to your inbox. No spam. Unsubscribe anytime.</p>
+      </div>
+      <div class="nl-form" id="nlForm-${id}">
+        <input type="email" placeholder="Enter your email address" id="nlEmail-${id}"/>
+        <button class="btn btn-primary" onclick="nlSubscribe('${id}')">Subscribe Free</button>
+      </div>
+      <p class="nl-note">Join 1,200+ students already subscribed</p>
+    </div>
+  </div>`;
+}
+function renderAboutNewsletter() { document.getElementById('aboutNewsletter').innerHTML = newsletterHTML('about'); }
+function renderContactNewsletter() { document.getElementById('contactNewsletter').innerHTML = newsletterHTML('contact'); }
+function nlSubscribe(id) {
+  const input = document.getElementById('nlEmail-'+id);
+  if (!input || !input.value.includes('@')) return;
+  const form = document.getElementById('nlForm-'+id);
+  if (form) form.innerHTML = '<div class="nl-success">✨ You\'re in! Check your inbox Sunday 💜</div>';
+}
+function footerSubscribe() {
+  const el = document.getElementById('footerEmail');
+  if (el && el.value.includes('@')) { el.value = ''; alert('Subscribed! 💜'); }
+}
+
+// ============================================================
+//  CONTACT
+// ============================================================
+function submitContact() {
+  const name = document.getElementById('cName')?.value?.trim();
+  const email = document.getElementById('cEmail')?.value?.trim();
+  const msg = document.getElementById('cMessage')?.value?.trim();
+  if (!name || !email || !msg) { alert('Please fill in all required fields.'); return; }
+  document.getElementById('contactFormWrap').innerHTML = `
+    <div class="contact-success">
+      <div class="success-check">✅</div>
+      <h3>Message Sent!</h3>
+      <p>Thanks for reaching out, ${name.split(' ')[0]}! I'll get back to you within 24 hours.</p>
+      <button class="btn btn-ghost" onclick="location.reload()">Send Another</button>
+    </div>`;
+}
+
+// ============================================================
+//  ADMIN
+// ============================================================
+function renderAdmin() {
+  if (!adminAuthed) {
+    document.getElementById('adminLoginWrap').style.display = 'flex';
+    document.getElementById('adminDashWrap').style.display = 'none';
+  } else {
+    document.getElementById('adminLoginWrap').style.display = 'none';
+    document.getElementById('adminDashWrap').style.display = 'grid';
+    renderAdminTab(adminTab_);
+  }
+}
+function adminLogin() {
+  const pw = document.getElementById('adminPw')?.value;
+  if (pw === ADMIN_PASS) {
+    adminAuthed = true;
+    document.getElementById('adminPwError').style.display = 'none';
+    renderAdmin();
+  } else {
+    document.getElementById('adminPwError').style.display = 'block';
+    document.getElementById('adminPw').classList.add('error');
+  }
+}
+function adminLogout() {
+  adminAuthed = false;
+  adminTab_ = 'dashboard';
+  renderAdmin();
+}
+function adminTab(tab, btn) {
+  adminTab_ = tab;
+  document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderAdminTab(tab);
+}
+function renderAdminTab(tab) {
+  const el = document.getElementById('adminTabContent');
+  if (!el) return;
+  const totalViews = POSTS.reduce((a,p) => a+p.views, 0);
+  const totalLikes = POSTS.reduce((a,p) => a+p.likes, 0);
+
+  if (tab === 'dashboard') {
+    el.innerHTML = `
+    <div class="admin-content">
+      <h1 class="admin-page-title">Dashboard</h1>
+      <div class="stats-grid">
+        <div class="stat-card card stat-violet"><div class="stat-icon-el">📝</div><div class="stat-val-el">${POSTS.length}</div><div class="stat-label-el">Total Posts</div></div>
+        <div class="stat-card card stat-aurora"><div class="stat-icon-el">👁</div><div class="stat-val-el">${totalViews.toLocaleString()}</div><div class="stat-label-el">Total Views</div></div>
+        <div class="stat-card card stat-rose"><div class="stat-icon-el">❤️</div><div class="stat-val-el">${totalLikes}</div><div class="stat-label-el">Total Likes</div></div>
+        <div class="stat-card card stat-sky"><div class="stat-icon-el">👥</div><div class="stat-val-el">1,243</div><div class="stat-label-el">Subscribers</div></div>
+      </div>
+      <h2 class="admin-section-title">📈 Top Posts by Views</h2>
+      <div class="admin-table">
+        <div class="admin-table-head"><span>Title</span><span>Views</span><span>Likes</span><span>Category</span></div>
+        ${[...POSTS].sort((a,b)=>b.views-a.views).slice(0,5).map(p=>`
+        <div class="admin-table-row">
+          <span class="admin-table-post-title">${p.title}</span>
+          <span>${p.views.toLocaleString()}</span>
+          <span>${p.likes}</span>
+          <span><span class="tag" style="font-size:11px">${p.category}</span></span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  } else if (tab === 'posts') {
+    el.innerHTML = `
+    <div class="admin-content">
+      <div class="admin-content-header">
+        <h1 class="admin-page-title">All Posts (${POSTS.length})</h1>
+        <button class="btn btn-primary" onclick="adminTab('create',null)">✏️ New Post</button>
+      </div>
+      <div class="admin-posts-list">
+        ${POSTS.map(p=>`
+        <div class="admin-post-row card">
+          <div class="admin-post-info">
+            <div class="admin-post-title">${p.title}</div>
+            <div class="admin-post-meta">
+              <span class="tag" style="font-size:11px">${p.category}</span>
+              <span>${p.date}</span>
+              <span>👁 ${p.views}</span>
+              <span>❤️ ${p.likes}</span>
+              <span>⏱ ${p.readTime} min</span>
+            </div>
+          </div>
+          <div class="admin-post-actions">
+            <button class="admin-action-btn" title="Edit" onclick="alert('Edit functionality — connect to backend API!')">✏️</button>
+            <button class="admin-action-btn del" title="Delete" onclick="adminDeletePost(${p.id})">🗑</button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  } else if (tab === 'create') {
+    el.innerHTML = `
+    <div class="admin-content">
+      <h1 class="admin-page-title">Create New Post</h1>
+      <div class="admin-editor card">
+        <div class="editor-grid">
+          <div class="editor-field"><label>Title *</label><input id="et" placeholder="How to Master React in 30 Days"/></div>
+          <div class="editor-field"><label>Category</label><select id="ec">${CATEGORIES.map(c=>`<option value="${c.id}">${c.label}</option>`).join('')}</select></div>
+        </div>
+        <div class="editor-field"><label>Excerpt</label><input id="ex" placeholder="A short summary..."/></div>
+        <div class="editor-field"><label>Tags (comma-separated)</label><input id="etg" placeholder="react, javascript, frontend"/></div>
+        <div class="editor-field"><label>Content (Markdown) *</label><textarea id="ecnt" rows="18" placeholder="## Introduction&#10;&#10;Start writing in Markdown..."></textarea></div>
+        <div class="editor-actions">
+          <button class="btn btn-ghost" onclick="adminTab('posts',null)">Cancel</button>
+          <button class="btn btn-primary" onclick="adminPublish()">🚀 Publish Post</button>
+        </div>
+      </div>
+    </div>`;
+  }
+}
+function adminDeletePost(id) {
+  if (confirm('Delete this post?')) {
+    POSTS = POSTS.filter(p => p.id !== id);
+    renderAdminTab('posts');
+  }
+}
+function adminPublish() {
+  const title = document.getElementById('et')?.value?.trim();
+  const content = document.getElementById('ecnt')?.value?.trim();
+  if (!title || !content) { alert('Title and content are required.'); return; }
+  const tags = (document.getElementById('etg')?.value||'').split(',').map(t=>t.trim()).filter(Boolean);
+  POSTS.push({
+    id: Date.now(),
+    slug: title.toLowerCase().replace(/[^a-z0-9]+/g,'-'),
+    title,
+    excerpt: document.getElementById('ex')?.value||'',
+    content,
+    category: document.getElementById('ec')?.value||'dsa',
+    tags,
+    author: 'Akanksha Kumari',
+    date: new Date().toISOString().slice(0,10),
+    readTime: Math.ceil(content.split(' ').length/200),
+    views:0, likes:0, featured:false,
+  });
+  adminTab('posts',null);
+  document.querySelectorAll('.admin-nav-btn')[1].classList.add('active');
+  document.querySelectorAll('.admin-nav-btn')[2].classList.remove('active');
+}
+</script>
+</body>
+</html>
